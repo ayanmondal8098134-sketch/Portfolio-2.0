@@ -1,0 +1,82 @@
+import {BEYOND_CODE, EDUCATION} from '../data/portfolio';
+import {ResilientImage} from './ResilientImage';
+
+export function JourneySection() {
+  return (
+    <section id="journey" className="scroll-mt-20 border-b border-white/10 py-14 sm:py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div>
+          <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
+            03. The Journey
+          </p>
+          <h2 className="mt-3 max-w-2xl text-balance font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#f1f5f0] sm:text-4xl">
+            Learning in public. Growing beyond the screen.
+          </h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9aa89d] sm:text-base">
+            Computer science is the focus, but community, music, sport, and curiosity are what keep the journey grounded.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {EDUCATION.map((edu) => (
+            <article
+              key={edu.code}
+              className="flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#121a15]"
+            >
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10">
+                <ResilientImage
+                  src={edu.image}
+                  alt={edu.institution}
+                  title={edu.institution}
+                  wrapperClassName="h-full w-full"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
+                    {edu.code} · {edu.period}
+                  </p>
+                  <h3 className="mt-2 font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#f1f5f0]">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#d8e3da]">
+                    {edu.institution}
+                  </p>
+                  <p className="mt-1 text-xs text-[#9aa89d]">{edu.location}</p>
+                </div>
+
+                <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-[#9aa89d]">
+                  {edu.note}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-12 border-t border-white/10 pt-10">
+          <h3 className="font-['Plus_Jakarta_Sans'] text-lg font-semibold text-[#f1f5f0]">
+            Life beyond code
+          </h3>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {BEYOND_CODE.map((interest) => (
+              <div
+                key={interest.title}
+                className="rounded-xl border border-white/10 bg-[#121a15] p-6"
+              >
+                <h4 className="font-['Plus_Jakarta_Sans'] text-base font-bold text-[#f1f5f0]">
+                  {interest.title}
+                </h4>
+                <p className="mt-2 text-sm leading-relaxed text-[#9aa89d]">
+                  {interest.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

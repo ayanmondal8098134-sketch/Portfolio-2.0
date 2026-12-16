@@ -1,0 +1,99 @@
+import {useState} from 'react';
+import {CAPABILITIES, type CapabilityGroup} from '../data/portfolio';
+
+const CAPABILITY_TABS: {id: CapabilityGroup; label: string}[] = [
+  {id: 'all', label: 'All Capabilities'},
+  {id: 'ai', label: 'AI & ML'},
+  {id: 'web', label: 'Web & Product'},
+  {id: 'systems', label: 'Languages & Cloud'},
+];
+
+export function CapabilitiesSection() {
+  const [selectedGroup, setSelectedGroup] = useState<CapabilityGroup>('all');
+
+  const visibleCapabilities =
+    selectedGroup === 'all'
+      ? CAPABILITIES
+      : CAPABILITIES.filter((cap) => cap.group === selectedGroup);
+
+  return (
+    <section id="skills" className="scroll-mt-20 border-b border-white/10 py-14 sm:py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
+              02. Capabilities
+            </p>
+            <h2 className="mt-3 max-w-2xl text-balance font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#f1f5f0] sm:text-4xl">
+              A builder’s toolkit, still expanding.
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9aa89d] sm:text-base">
+              I care about the whole path from a rough idea to a useful product — the interface, the logic behind it, and the reason someone would come back to it.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter capabilities by focus area"
+            className="flex w-full items-center gap-1 overflow-x-auto rounded-xl border border-white/10 bg-[#121a15] p-1 md:w-auto"
+          >
+            {CAPABILITY_TABS.map((tab) => {
+              const isActive = selectedGroup === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelectedGroup(tab.id)}
+                  className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f244] ${
+                    isActive
+                      ? 'bg-[#b8f244] text-[#0d180e]'
+                      : 'text-[#9aa89d] hover:text-[#f1f5f0]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleCapabilities.map((item) => (
+            <div
+              key={item.index}
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121a15] p-6"
+            >
+              <div>
+                <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
+                  {item.index}
+                </p>
+                <h3 className="mt-2 font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#f1f5f0]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#9aa89d]">
+                  {item.summary}
+                </p>
+              </div>
+
+              <ul className="mt-6 space-y-2 border-t border-white/10 pt-5">
+                {item.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="flex items-baseline gap-2.5 text-sm text-[#dce5de]"
+                  >
+                    <span className="text-[#b8f244]" aria-hidden="true">
+                      –
+                    </span>
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
