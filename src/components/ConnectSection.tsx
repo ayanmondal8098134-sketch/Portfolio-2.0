@@ -64,16 +64,19 @@ export function ConnectSection() {
   };
 
   return (
-    <section id="connect" className="scroll-mt-20 py-14 sm:py-16 md:py-24">
+    <section
+      id="connect"
+      className="bg-black-crimson-mix scroll-mt-20 py-14 text-[#FFFFFF] sm:py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div>
-          <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
+          <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#F87171]">
             05. Make a New Connection
           </p>
-          <h2 className="mt-3 max-w-2xl text-balance font-['Plus_Jakarta_Sans'] text-2xl font-bold tracking-tight text-[#f1f5f0] sm:text-4xl">
+          <h2 className="mt-3 max-w-2xl text-balance font-['Cormorant_Garamond'] text-3xl font-semibold tracking-tight text-[#FFFFFF] sm:text-5xl">
             Let’s meet, talk, and build together.
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#9aa89d] sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#EADADA]/85 sm:text-base">
             Whether you want to team up for a hackathon, brainstorm an AI product, talk about startups, markets, or music, or just say hello — my inbox and DMs are always open.
           </p>
         </div>
@@ -85,16 +88,16 @@ export function ConnectSection() {
               return (
                 <div
                   key={channel.label}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#121a15] px-5 py-4 transition-colors duration-150 hover:border-white/25"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[#991B1B]/45 bg-gradient-to-r from-[#21080B] to-[#110607] px-5 py-4 transition-colors duration-150 hover:border-[#EF4444]/65"
                 >
                   <a
                     href={channel.href}
                     target={channel.href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={channel.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    className="group min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f244]"
+                    className="group min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                   >
-                    <p className="text-xs font-medium text-[#9aa89d]">{channel.label}</p>
-                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-sm font-semibold text-[#f1f5f0] group-hover:text-[#b8f244]">
+                    <p className="text-xs font-medium text-[#F87171]">{channel.label}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-sm font-semibold text-[#FFFFFF] group-hover:text-[#F87171]">
                       <span className="truncate">{channel.handle}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </p>
@@ -104,12 +107,12 @@ export function ConnectSection() {
                     type="button"
                     onClick={() => handleCopy(channel.label, channel.copyValue)}
                     aria-label={`Copy ${channel.label} contact`}
-                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/12 bg-[#17211b] px-3 py-1.5 text-xs font-medium text-[#d8e3da] transition-colors hover:border-[#b8f244]/50 hover:text-[#b8f244] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f244]"
+                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/20 bg-[#0B0506] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors hover:border-[#F87171] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                   >
                     {isCopied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#b8f244]" aria-hidden="true" />
-                        <span className="text-[#b8f244]">Copied</span>
+                        <Check className="h-3.5 w-3.5 text-[#F87171]" aria-hidden="true" />
+                        <span className="text-[#F87171]">Copied</span>
                       </>
                     ) : (
                       <>
@@ -123,10 +126,10 @@ export function ConnectSection() {
             })}
           </div>
 
-          <div className="rounded-2xl border border-white/12 bg-[#121a15] p-6 sm:p-8 lg:col-span-7">
-            <div className="border-b border-white/10 pb-5">
-              <p className="text-xs font-medium text-[#b8f244]">Quick connect</p>
-              <h3 className="mt-1 font-['Plus_Jakarta_Sans'] text-2xl font-bold text-[#f1f5f0]">
+          <div className="rounded-2xl border border-[#991B1B]/45 bg-gradient-to-br from-[#21080B] to-[#110607] p-6 sm:p-8 lg:col-span-7">
+            <div className="border-b border-white/15 pb-5">
+              <p className="text-xs font-medium text-[#F87171]">Quick connect</p>
+              <h3 className="mt-1 font-['Cormorant_Garamond'] text-3xl font-semibold text-[#FFFFFF]">
                 Start a conversation
               </h3>
             </div>
@@ -134,17 +137,17 @@ export function ConnectSection() {
             {submittedData ? (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-[#b8f244]/40 bg-[#17211b] p-6"
+                className="mt-6 rounded-xl border border-white/20 bg-[#0B0506] p-6"
               >
-                <p className="text-sm font-semibold text-[#b8f244]">
+                <p className="text-sm font-semibold text-[#F87171]">
                   Message ready for Ayan’s inbox
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#f1f5f0]">
+                <p className="mt-2 text-sm leading-relaxed text-[#FFFFFF]">
                   Thanks, {submittedData.name}. Your note about{' '}
                   <span className="font-semibold">{submittedData.topic}</span> has been recorded in this preview session. You can also reach Ayan directly at{' '}
                   <a
                     href="mailto:ayanmondal8098134@gmail.com"
-                    className="underline decoration-[#b8f244] underline-offset-4 hover:text-[#b8f244]"
+                    className="underline decoration-[#F87171] underline-offset-4 hover:text-[#F87171]"
                   >
                     ayanmondal8098134@gmail.com
                   </a>
@@ -153,7 +156,7 @@ export function ConnectSection() {
                 <button
                   type="button"
                   onClick={() => setSubmittedData(null)}
-                  className="mt-5 inline-flex min-h-[40px] items-center rounded-lg border border-white/15 bg-[#121a15] px-4 py-2 text-xs font-semibold text-[#f1f5f0] transition-colors hover:border-white/30"
+                  className="mt-5 inline-flex min-h-[40px] items-center rounded-lg bg-[#7A0B0B] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors hover:bg-[#961010]"
                 >
                   Send another note
                 </button>
@@ -164,7 +167,7 @@ export function ConnectSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-medium text-[#d8e3da]"
+                      className="block text-xs font-medium text-[#FFFFFF]"
                     >
                       Your name
                     </label>
@@ -175,14 +178,14 @@ export function ConnectSection() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Verma"
                       required
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b110d] px-3.5 py-2.5 text-sm text-[#f1f5f0] placeholder:text-[#6f7e73] focus:border-[#b8f244] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/20 bg-[#0B0506] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:border-[#F87171] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-medium text-[#d8e3da]"
+                      className="block text-xs font-medium text-[#FFFFFF]"
                     >
                       Your email
                     </label>
@@ -193,7 +196,7 @@ export function ConnectSection() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
                       required
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b110d] px-3.5 py-2.5 text-sm text-[#f1f5f0] placeholder:text-[#6f7e73] focus:border-[#b8f244] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/20 bg-[#0B0506] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:border-[#F87171] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -201,7 +204,7 @@ export function ConnectSection() {
                 <div>
                   <label
                     htmlFor="contact-context"
-                    className="block text-xs font-medium text-[#d8e3da]"
+                    className="block text-xs font-medium text-[#FFFFFF]"
                   >
                     Where we met / How you found me
                   </label>
@@ -211,12 +214,12 @@ export function ConnectSection() {
                     value={context}
                     onChange={(e) => setContext(e.target.value)}
                     placeholder="GitHub, Damru Fest, LinkedIn, mutual builder..."
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b110d] px-3.5 py-2.5 text-sm text-[#f1f5f0] placeholder:text-[#6f7e73] focus:border-[#b8f244] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/20 bg-[#0B0506] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:border-[#F87171] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="block text-xs font-medium text-[#d8e3da]">Topic</span>
+                  <span className="block text-xs font-medium text-[#FFFFFF]">Topic</span>
                   <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Message topic">
                     {TOPICS.map((option) => {
                       const active = topic === option;
@@ -226,10 +229,10 @@ export function ConnectSection() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setTopic(option)}
-                          className={`min-h-[38px] whitespace-nowrap rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f244] ${
+                          className={`min-h-[38px] whitespace-nowrap rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF] ${
                             active
-                              ? 'border-[#b8f244] bg-[#b8f244] text-[#0d180e]'
-                              : 'border-white/15 bg-[#0b110d] text-[#9aa89d] hover:border-white/30 hover:text-[#f1f5f0]'
+                              ? 'border-[#7A0B0B] bg-[#7A0B0B] text-[#FFFFFF]'
+                              : 'border-white/20 bg-[#0B0506] text-[#EADADA]/80 hover:border-white/40 hover:text-[#FFFFFF]'
                           }`}
                         >
                           {option}
@@ -242,7 +245,7 @@ export function ConnectSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-medium text-[#d8e3da]"
+                    className="block text-xs font-medium text-[#FFFFFF]"
                   >
                     Message
                   </label>
@@ -253,7 +256,7 @@ export function ConnectSection() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share what you're building, a hackathon idea, or say hello..."
                     required
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0b110d] px-3.5 py-2.5 text-sm text-[#f1f5f0] placeholder:text-[#6f7e73] focus:border-[#b8f244] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/20 bg-[#0B0506] px-3.5 py-2.5 text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF]/45 focus:border-[#F87171] focus:outline-none"
                   />
                 </div>
 
@@ -270,7 +273,7 @@ export function ConnectSection() {
                 </div>
 
                 {errorMsg && (
-                  <p role="alert" className="text-xs font-medium text-[#ff8b7b]">
+                  <p role="alert" className="text-xs font-semibold text-[#FCA5A5]">
                     Error: {errorMsg}
                   </p>
                 )}
@@ -278,12 +281,12 @@ export function ConnectSection() {
                 <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#b8f244] px-6 py-2.5 text-sm font-semibold text-[#0d180e] transition-transform duration-150 hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8f244]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#7A0B0B] px-6 py-2.5 text-sm font-semibold text-[#FFFFFF] ring-1 ring-white/20 transition-colors duration-150 hover:bg-[#961010] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                     Send Message
                   </button>
-                  <p className="text-xs text-[#9aa89d]">
+                  <p className="text-xs text-[#EADADA]/80">
                     Direct note · replies typically within 24 hours
                   </p>
                 </div>

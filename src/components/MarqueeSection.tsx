@@ -60,7 +60,7 @@ export function MarqueeSection() {
     <section
       ref={sectionRef}
       aria-label="Visual work reel"
-      className="overflow-hidden border-b border-white/10 bg-[#0b110d] pb-12 pt-14 sm:pb-16 sm:pt-20 md:pt-24"
+      className="bg-black-crimson-mix overflow-hidden border-b border-white/15 py-12 sm:py-16 md:py-20"
     >
       <div className="flex flex-col gap-3">
         <div
@@ -73,7 +73,7 @@ export function MarqueeSection() {
           {tripledRowOne.map((item, idx) => (
             <div
               key={`r1-${idx}`}
-              className="h-[190px] w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#121a15] sm:h-[230px] sm:w-[360px] md:h-[270px] md:w-[420px]"
+              className="h-[190px] w-[300px] shrink-0 overflow-hidden rounded-2xl border border-[#991B1B]/45 bg-[#17090B] sm:h-[230px] sm:w-[360px] md:h-[270px] md:w-[420px]"
             >
               <ResilientImage
                 src={item.src}
@@ -96,7 +96,7 @@ export function MarqueeSection() {
           {tripledRowTwo.map((item, idx) => (
             <div
               key={`r2-${idx}`}
-              className="h-[190px] w-[300px] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#121a15] sm:h-[230px] sm:w-[360px] md:h-[270px] md:w-[420px]"
+              className="h-[190px] w-[300px] shrink-0 overflow-hidden rounded-2xl border border-[#991B1B]/45 bg-[#17090B] sm:h-[230px] sm:w-[360px] md:h-[270px] md:w-[420px]"
             >
               <ResilientImage
                 src={item.src}

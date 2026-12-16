@@ -65,7 +65,7 @@ export interface SocialChannel {
   copyValue: string;
 }
 
-export const HERO_PROFILE_IMAGE = '/src/assets/images/ayan-profile.webp';
+export const HERO_PROFILE_IMAGE = '/src/assets/images/ayan_cutout_green.png';
 
 export const PROOF_STATS: ProofStat[] = [
   {

@@ -1,45 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #0b110d;
-  --color-surface: #121a15;
-  --color-surface-elevated: #17211b;
-  --color-ink: #f1f5f0;
-  --color-ink-muted: #9aa89d;
-  --color-accent: #b8f244;
-  --color-accent-ink: #0d180e;
+  --color-crimson: #6b0909;
+  --color-crimson-deep: #4c0606;
+  --color-black-pro: #0b0506;
+  --color-black-surface: #17090b;
+  --color-ink-white: #ffffff;
+  --color-ink-muted: #eadada;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--color-crimson);
+    color: var(--color-ink-white);
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
 
   body {
+    background-color: var(--color-crimson);
     overflow-x: clip;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
   }
 }
 
-.bg-editorial-grid {
-  background-image:
-    linear-gradient(to right, rgba(220, 232, 222, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 232, 222, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+.bg-crimson-editorial {
+  background:
+    radial-gradient(ellipse 75% 65% at 25% 42%, rgba(133, 13, 13, 0.88) 0%, rgba(107, 9, 9, 0.82) 52%, rgba(40, 4, 5, 0.92) 100%);
+}
+
+.bg-black-crimson-mix {
+  background:
+    radial-gradient(ellipse 75% 55% at 20% 25%, rgba(122, 11, 11, 0.42) 0%, rgba(15, 6, 7, 0.92) 60%),
+    radial-gradient(ellipse 65% 50% at 85% 80%, rgba(107, 9, 9, 0.35) 0%, #0b0506 75%);
 }
 
 @media (prefers-reduced-motion: reduce) {
