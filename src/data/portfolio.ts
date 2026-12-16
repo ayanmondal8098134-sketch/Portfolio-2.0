@@ -357,21 +357,9 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     copyValue: 'ayanmondal8098134@gmail.com',
   },
   {
-    label: 'WhatsApp',
-    handle: '+91 70293 90951',
-    href: 'https://wa.me/917029390951',
-    copyValue: '+91 70293 90951',
-  },
-  {
     label: 'Discord',
     handle: '@ayan_1723_81012',
     href: 'https://discord.com/channels/@ayan_1723_81012',
     copyValue: '@ayan_1723_81012',
-  },
-  {
-    label: 'Instagram',
-    handle: '@moon_._drift_55',
-    href: 'https://www.instagram.com/moon_._drift_55/',
-    copyValue: '@moon_._drift_55',
   },
 ];
