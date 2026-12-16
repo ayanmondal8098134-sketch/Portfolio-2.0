@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {CAPABILITIES, type CapabilityGroup} from '../data/portfolio';
+import {FadeIn} from './motion/FadeIn';
 
 const CAPABILITY_TABS: {id: CapabilityGroup; label: string}[] = [
   {id: 'all', label: 'All Capabilities'},
@@ -17,9 +18,12 @@ export function CapabilitiesSection() {
       : CAPABILITIES.filter((cap) => cap.group === selectedGroup);
 
   return (
-    <section id="skills" className="scroll-mt-20 border-b border-white/10 py-14 sm:py-16 md:py-24">
+    <section
+      id="skills"
+      className="scroll-mt-20 border-b border-white/10 py-14 sm:py-16 md:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <FadeIn className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-['JetBrains_Mono'] text-xs font-medium tabular-nums text-[#b8f244]">
               02. Capabilities
@@ -57,12 +61,14 @@ export function CapabilitiesSection() {
               );
             })}
           </div>
-        </div>
+        </FadeIn>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleCapabilities.map((item) => (
-            <div
+          {visibleCapabilities.map((item, idx) => (
+            <FadeIn
               key={item.index}
+              delay={idx * 0.1}
+              y={30}
               className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#121a15] p-6"
             >
               <div>
@@ -72,9 +78,7 @@ export function CapabilitiesSection() {
                 <h3 className="mt-2 font-['Plus_Jakarta_Sans'] text-xl font-bold text-[#f1f5f0]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9aa89d]">
-                  {item.summary}
-                </p>
+                <p className="mt-2 text-sm leading-relaxed text-[#9aa89d]">{item.summary}</p>
               </div>
 
               <ul className="mt-6 space-y-2 border-t border-white/10 pt-5">
@@ -90,7 +94,7 @@ export function CapabilitiesSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </FadeIn>
           ))}
         </div>
       </div>

@@ -1,6 +1,8 @@
 import {useEffect, useState} from 'react';
 import {Menu, X} from 'lucide-react';
 
+import {FadeIn} from './motion/FadeIn';
+
 const NAV_LINKS = [
   {href: '#projects', id: 'projects', label: 'Projects'},
   {href: '#skills', id: 'skills', label: 'Skills'},
@@ -58,7 +60,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b110d]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:gap-8 sm:px-6 sm:py-4">
+      <FadeIn
+        delay={0}
+        y={-20}
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:gap-8 sm:px-6 sm:py-4"
+      >
         <a
           href="#top"
           onClick={(e) => handleNavClick(e, 'top')}
@@ -108,7 +114,7 @@ export function Navbar() {
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </div>
+      </FadeIn>
 
       {mobileOpen && (
         <div
